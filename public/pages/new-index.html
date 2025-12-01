@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saab Chiropractic | Gonstead Chiropractic Care</title>
+  <link rel="stylesheet" href="../css/global.css" type="text/css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;600&family=Ibarra+Real+Nova:wght@400;600&display=swap" rel="stylesheet" />
+</head>
+
+<body>
+  <!-- Accessibility skip link -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- ========== Sidebar Navigation ========== -->
+  <aside id="sidebar" class="sidebar" aria-label="Sidebar navigation">
+    <button class="sidebar-close" aria-label="Close menu">&times;</button>
+    <nav class="sidebar-nav" role="navigation">
+      <ul>
+        <li><a href="treatments.html">Treatments</a></li>
+        <li><a href="about.html">Meet Dr. Saab</a></li>
+        <li><a href="new-patients.html">New Patients</a></li>
+        <li><a href="gonstead.html">About Gonstead</a></li>
+        <li><a href="contact-us.html">Contact Us</a></li>
+        <li><a href="resources.html">Resources</a></li>
+        <li><a href="faq.html">FAQs</a></li>
+      </ul>
+
+      <hr>
+      <ul class="secondary-nav">
+        <li><a href="#">Testimonials</a></li>
+        <li><a href="#">Hours & Location</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- ========== Header / Top Navigation ========== -->
+  <header class="navbar" role="banner">
+    <div class="navbar-left">
+      <a href="index.html">
+        <img src="../images/logo.png" alt="Saab Chiropractic logo" class="logo">
+      </a>
+    </div>
+
+    <nav class="nav-links" role="navigation" aria-label="Primary navigation">
+      <a href="treatments.html">Treatments</a>
+      <a href="meet.html">Meet Dr. Saab</a>
+      <a href="new-patients.html">New Patients</a>
+      <a href="gonstead.html">About Gonstead</a>
+      <a href="contact.html">Contact Us</a>
+      <a href="resources.html">Resources</a>
+      <a href="faq.html">FAQs</a>
+    </nav>
+
+    <button class="sidebar-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Open menu">
+      ☰
+    </button>
+  </header>
+
+  <!-- ========== Hero Section ========== -->
+  <section class="hero animate-fade-in">
+    <!-- Optional hero background image -->
+    <!-- <img src="images/new-hero-image.jpg" class="bg" alt=""> -->
+
+    <div class="hero-content">
+      <h1>Saab Chiropractic</h1>
+      <p>
+        Precision. Compassion. Flow.<br>
+        Grounded in the Gonstead Method — chiropractic care that restores balance and life.
+      </p>
+      <a href="contact.html" class="button">Book Appointment</a>
+    </div>
+  </section>
+
+  <main id="main-content">
+    <!-- Additional sections will go here -->
+  </main>
+
+    <!-- ========== Footer ========== -->
+  <footer class="footer" role="contentinfo">
+    <div class="container-medium footer-grid">
+      <div class="footer-col">
+        <h3 class="footer-heading">Saab Chiropractic</h3>
+        <p class="footer-tagline">
+          Restoring balance, alignment, and the natural flow of life.
+        </p>
+        <p class="footer-address">
+          123 Wellness Way<br />
+          West Bloomfield, MI FIXME**zipcode<br />
+          <a href="tel:2486263500" class="footer-link">248-626-3500</a><br />
+          <a href="mailto:info@drsaab.com" class="footer-link">info@drsaab.com</a>
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul class="footer-nav">
+          <li><a href="treatments.html">Treatments</a></li>
+          <li><a href="meet.html">Meet Dr. Saab</a></li>
+          <li><a href="new-patients.html">New Patients</a></li>
+          <li><a href="gonstead.html">About Gonstead</a></li>
+          <li><a href="resources.html">Resources</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>More</h4>
+        <ul class="footer-nav">
+          <li><a href="faq.html">FAQs</a></li>
+          <li><a href="#">Testimonials</a></li>
+          <li><a href="contact-us.html">Contact Us</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="divider-greek"></div>
+      <p class="footer-credit">
+        © <span id="year"></span> Saab Chiropractic. All Rights Reserved.<br />
+        <small>Website crafted with care by <a href="https://www.gab91s.github.io" target="_blank" rel="noopener">Gabrielle</a>.</small>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // Year auto-update
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+
+
+<!-- JS for scroll animations (already in your plan) -->
+<!-- script for animations on scroll, works with global.css file -->
+ <script>
+document.addEventListener("DOMContentLoaded", () => {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.25 });
+
+  document.querySelectorAll(
+    ".animate-fade-in, .animate-slide-left, .animate-slide-right"
+  ).forEach(el => observer.observe(el));
+});
+</script>
+<script>
+  // Sidebar toggle functionality
+  const sidebar = document.getElementById("sidebar");
+  const openBtn = document.querySelector(".sidebar-toggle");
+  const closeBtn = document.querySelector(".sidebar-close");
+
+  openBtn.addEventListener("click", () => {
+    sidebar.classList.add("open");
+    openBtn.setAttribute("aria-expanded", "true");
+  });
+
+  closeBtn.addEventListener("click", () => {
+    sidebar.classList.remove("open");
+    openBtn.setAttribute("aria-expanded", "false");
+  });
+
+  // Click outside to close
+  document.addEventListener("click", (e) => {
+    if (sidebar.classList.contains("open") && !sidebar.contains(e.target) && !openBtn.contains(e.target)) {
+      sidebar.classList.remove("open");
+      openBtn.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  // Intersection Observer (animations)
+  document.addEventListener("DOMContentLoaded", () => {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.25 });
+
+    document.querySelectorAll(".animate-fade-in, .animate-slide-left, .animate-slide-right")
+      .forEach(el => observer.observe(el));
+  });
+  </script>
+</body>
+</html>

@@ -1,0 +1,401 @@
+/* =========================================================
+   global.css — Saab Chiropractic (Non-Webflow Rebuild)
+   Author: Gabrielle Saab
+   Description: Base styling for Saab Chiropractic site,
+   rebuilt from exported Webflow HTML without JS dependencies.
+   ========================================================= */
+/* =========================================================
+   Saab Chiropractic — global.css
+   Rebuilt by Gabrielle Saab, 2025
+   Theme: Modern Calm | Cool Grey + Warm Beige | Tree of Life
+   ========================================================= */
+
+/* ---------- Root Palette ---------- */
+:root {
+  --clr-bg: #f4f5f6;             /* cool light grey */
+  --clr-bg-alt: #f9f4ec;         /* warm beige highlight */
+  --clr-text: #1b1b1b;
+  --clr-accent: #00747a;         /* teal / healing tone */
+  --clr-accent-dark: #005f66;
+  --clr-line: #d7d9dc;
+  --clr-gold: #d4b483;           /* symbolic warmth */
+  --clr-shadow: rgba(0, 0, 0, 0.15);
+
+  --font-sans: "Barlow", "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Ibarra Real Nova", Georgia, serif;
+
+  --radius: 6px;
+  --transition: all 0.3s ease;
+}
+
+/* ---------- Reset & Basics ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--clr-bg);
+  color: var(--clr-text);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ---------- Typography ---------- */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--clr-text);
+}
+
+h1 { font-size: clamp(2.5rem, 6vw, 5rem); }
+h2 { font-size: clamp(2rem, 5vw, 3rem); }
+h3 { font-size: 1.75rem; }
+p  { margin-bottom: 1rem; }
+
+.text-center   { text-align: center; }
+.text-light    { color: #666; }
+.text-accent   { color: var(--clr-accent); }
+.text-white    { color: #fff; }
+
+/* ---------- Layout Containers ---------- */
+.page-padding     { padding: 0 2rem; }
+.container-small  { max-width: 720px;  margin: 0 auto; }
+.container-medium { max-width: 960px;  margin: 0 auto; }
+.container-large  { max-width: 1200px; margin: 0 auto; }
+
+/* ---------- Navigation ---------- */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: var(--clr-bg-alt);
+  border-bottom: 1px solid var(--clr-line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  z-index: 1000;
+  box-shadow: 0 2px 6px var(--clr-shadow);
+}
+
+.navbar img {
+  height: 50px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav-links a {
+  color: var(--clr-text);
+  text-decoration: none;
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+.nav-links a:hover {
+  color: var(--clr-accent);
+}
+
+/* ---------- Hero Section ---------- */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #fff;
+  background: var(--clr-accent-dark);
+  overflow: hidden;
+}
+
+.hero img.bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(60%);
+  z-index: -2;
+}
+
+.hero::after {
+  /* faint Tree of Life pattern (replace URL with your SVG) */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../images/gold-tree-of-life.png") center/contain no-repeat;
+  opacity: 0.08;
+  z-index: -1;
+}
+
+.hero h1 {
+  font-size: clamp(3rem, 8vw, 6rem);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.hero p {
+  max-width: 650px;
+  margin: 1rem auto 2rem;
+  font-size: 1.2rem;
+}
+
+/* ---------- Buttons ---------- */
+.button {
+  display: inline-block;
+  background: var(--clr-accent);
+  color: #fff;
+  border: 2px solid var(--clr-accent);
+  border-radius: var(--radius);
+  padding: 0.85rem 2rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.button:hover {
+  background: var(--clr-accent-dark);
+  border-color: var(--clr-accent-dark);
+}
+
+.button-outline {
+  background: transparent;
+  color: var(--clr-accent);
+  border: 2px solid var(--clr-accent);
+}
+
+.button-outline:hover {
+  background: var(--clr-accent);
+  color: #fff;
+}
+
+/* ---------- Sections ---------- */
+section {
+  padding: 6rem 0;
+  background: var(--clr-bg);
+}
+
+section.alt {
+  background: var(--clr-bg-alt);
+}
+
+/* Greek key divider line (subtle) */
+.divider-greek {
+  height: 10px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--clr-line),
+    var(--clr-line) 2px,
+    transparent 2px,
+    transparent 6px
+  );
+  margin: 3rem auto;
+  opacity: 0.4;
+}
+
+/* ---------- Testimonials ---------- */
+.testimonial {
+  background: var(--clr-bg-alt);
+  border-radius: var(--radius);
+  padding: 2rem;
+  box-shadow: 0 2px 10px var(--clr-shadow);
+  margin: 1.5rem;
+}
+
+.testimonial-stars {
+  color: var(--clr-gold);
+  margin-bottom: 1rem;
+}
+
+.testimonial p {
+  font-style: italic;
+}
+
+/* ---------- Forms ---------- */
+form {
+  display: grid;
+  gap: 1rem;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--clr-line);
+  border-radius: var(--radius);
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+textarea { min-height: 120px; resize: vertical; }
+
+input:focus, textarea:focus {
+  outline: none;
+  border-color: var(--clr-accent);
+  box-shadow: 0 0 0 2px rgba(0,116,122,0.2);
+}
+
+/* ---------- Footer ---------- */
+footer {
+  background: var(--clr-accent-dark);
+  color: #e8ecef;
+  padding: 3rem 0;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+footer a {
+  color: #e8ecef;
+  text-decoration: none;
+  margin: 0 0.5rem;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Scroll & Fade Animations ---------- */
+.animate-fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.9s ease-out, transform 0.9s ease-out;
+}
+
+.animate-fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.animate-slide-left {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: opacity 0.9s ease-out, transform 0.9s ease-out;
+}
+
+.animate-slide-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.animate-slide-right {
+  opacity: 0;
+  transform: translateX(40px);
+  transition: opacity 0.9s ease-out, transform 0.9s ease-out;
+}
+
+.animate-slide-right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ---------- Utility Shadows & Effects ---------- */
+.shadow-large { box-shadow: 0 8px 30px var(--clr-shadow); }
+.rounded      { border-radius: var(--radius); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .navbar { flex-direction: column; }
+  .nav-links { flex-wrap: wrap; justify-content: center; }
+  section { padding: 4rem 1rem; }
+}
+
+/* === Sidebar Styling === */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: -300px;
+  width: 260px;
+  height: 100%;
+  background: var(--clr-bg-alt);
+  box-shadow: 2px 0 10px var(--clr-shadow);
+  transition: left 0.3s ease;
+  z-index: 2000;
+  padding: 2rem 1.5rem;
+}
+
+.sidebar.open {
+  left: 0;
+}
+
+.sidebar-close {
+  background: none;
+  border: none;
+  font-size: 2rem;
+  color: var(--clr-accent);
+  cursor: pointer;
+  position: absolute;
+  top: 0.5rem;
+  right: 1rem;
+}
+
+.sidebar-nav ul {
+  list-style: none;
+  margin: 2rem 0;
+  padding: 0;
+}
+
+.sidebar-nav a {
+  display: block;
+  color: var(--clr-text);
+  text-decoration: none;
+  padding: 0.5rem 0;
+  transition: var(--transition);
+}
+
+.sidebar-nav a:hover {
+  color: var(--clr-accent);
+}
+
+.secondary-nav {
+  margin-top: 2rem;
+  opacity: 0.8;
+  font-size: 0.95rem;
+}
+
+/* === Sidebar toggle (hamburger) === */
+.sidebar-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.75rem;
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .nav-links {
+    display: none;
+  }
+  .sidebar-toggle {
+    display: block;
+  }
+}
+
+/* === Accessibility: Skip link === */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 10px;
+  background: var(--clr-accent);
+  color: white;
+  padding: 0.5rem 1rem;
+  z-index: 3000;
+  border-radius: var(--radius);
+  transition: top 0.3s;
+}
+
+.skip-link:focus {
+  top: 10px;
+}
